@@ -14,5 +14,7 @@ Welcome to the aiidalab-metapkg wiki!
    pip install --upgrade twine wheel
    rm -rf build/ dist/
    python setup.py sdist bdist_wheel
+   # for testing use
+   # twine upload --repository-url https://test.pypi.org/legacy/ dist/*
    twine upload dist/*
    ```
