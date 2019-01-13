@@ -12,6 +12,7 @@ Welcome to the aiidalab-metapkg wiki!
  * Upload package
    ```
    pip install --upgrade twine wheel
+   rm -rf build/ dist/
    python setup.py sdist bdist_wheel
    twine upload dist/*
    ```
