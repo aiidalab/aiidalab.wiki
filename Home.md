@@ -1,24 +1,5 @@
 Welcome to the aiidalab-metapkg wiki!
 
-
-## How to make a new release
-
- * Get latest version of dependencies:
-   ```
-   pip install pur
-   pur
-   ```
-   Make sure to review changes!
- * Upload package
-   ```
-   pip install --upgrade twine wheel
-   rm -rf build/ dist/
-   python setup.py sdist bdist_wheel
-   # for testing use
-   # twine upload --repository-url https://test.pypi.org/legacy/ dist/*
-   twine upload dist/*
-   ```
-
 ## Infrastructure
 
 The [aiidalab package](https://github.com/aiidalab/aiidalab) is used to implement the back-end application logic for the AiiDAlab environment.
@@ -54,3 +35,53 @@ This means that the introduction of incompatibilities must be addressed after up
 
 The aiidalab-docker-stack is tested via front-end tests that are implemented as part of a select set of tested applications, including the aiidalab-home app.
 This is to ensure that these apps work as intended when installed.
+
+## Development
+
+For the following instructions, it is assumed that any development is directly performed within the AiiDAlab Terminal environment.
+
+### Front-end (aiidalab-home)
+
+In your development environment (local or in the cloud), remove the symbolic link of aiidalab-home (`/home/aiida/apps/home`) and replace it with a clone of your fork of the aiidalab-home app.
+Then commence development on a new branch:
+```
+~$ cd apps/
+~/apps$ rm home   # DO NOT USE `rm -r`!
+~/apps$ git clone git@github.com:<USERNAME>/aiidalab-home.git
+```
+
+Once satisfied with the change set, push it to your fork and create a (draft) pull request.
+This will ensure that the front-end tests are executed against the latest development version of aiidalab-docker-stack.
+Address all issues and then release a new version.
+
+### Back-end (aiidalab package)
+
+First, replace the system home app with a local copy based on your fork as described in the instructions for development of the home app.
+The clone your fork of the aiidalab package into a location within user space of your choice (e.g. `$HOME/aiidalab`) and create a symbolic link within the home app to that location:
+```
+~$ git clone git@github.com:<USERNAME>/aiidalab.git
+~$ cd apps/home/
+~/apps/home$ ln -s $HOME/aiidalab/aiidalab
+```
+In this way, you can test the function of the home app directly against your development version of aiidalab.
+
+Once satisfied with the change set, push it to your fork and create a (draft) pull request.
+This will ensure that the unit and integration tests are executed.
+
+## How to make a new release
+
+ * Get latest version of dependencies:
+   ```
+   pip install pur
+   pur
+   ```
+   Make sure to review changes!
+ * Upload package
+   ```
+   pip install --upgrade twine wheel
+   rm -rf build/ dist/
+   python setup.py sdist bdist_wheel
+   # for testing use
+   # twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+   twine upload dist/*
+   ```
