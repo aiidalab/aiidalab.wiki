@@ -1,4 +1,4 @@
-Welcome to the aiidalab-metapkg wiki!
+Welcome to the AiiDAlab wiki!
 
 ## Infrastructure
 
@@ -40,14 +40,17 @@ This is to ensure that these apps work as intended when installed.
 
 For the following instructions, it is assumed that any development is directly performed within the AiiDAlab Terminal environment.
 
+_Some of the instructions provided below are implemented as part of the experimental [aiidalab-dev](https://github.com/aiidalab/aiidalab-dev) package._
+
 ### Front-end (aiidalab-home)
 
-In your development environment (local or in the cloud), remove the symbolic link of aiidalab-home (`/home/aiida/apps/home`) and replace it with a clone of your fork of the aiidalab-home app.
+In your development environment (local or in the cloud), remove the symbolic link of aiidalab-home (`/home/aiida/apps/home`) and replace it with a link to a clone of your fork of the aiidalab-home app.
 Then commence development on a new branch:
 ```
+~$ git clone git@github.com:<USERNAME>/aiidalab-home.git
 ~$ cd apps/
 ~/apps$ rm home   # DO NOT USE `rm -r`!
-~/apps$ git clone git@github.com:<USERNAME>/aiidalab-home.git
+~/apps$ ln -s ~/aiidalab-home/ home
 ```
 
 Once satisfied with the change set, push it to your fork and create a (draft) pull request.
