@@ -42,6 +42,23 @@ For the following instructions, it is assumed that any development is directly p
 
 _Some of the instructions provided below are implemented as part of the experimental [aiidalab-dev](https://github.com/aiidalab/aiidalab-dev) package._
 
+### General development flow
+
+All changes should flow from back-end to front-end, that means necessary changes should be introduced on the back-end first, the front-end then follows.
+That means concretely, setup your development such that you develop the back-end and front-end simultaneously, but then push the back-end changes first.
+
+Here is an example on how to develop a new feature for the home app that requires changes to both the back-end (aiidalab) and the front-end (aiidalab-home):
+
+1. Create feature branch for aiidalab, aiidalab-home, and aiidalab-docker-stack.
+2. Ensure that you are testing against the feature-branch version on aiidalab-home.
+3. Ensure that you are installing and testing the feature-branch versions on aiidalab-docker-stack.
+4. Develop necessary changes to aiidalab and aiidalab-home.
+5. Once satisfied, ensure that tests pass on all three repositories.*
+6. Create releases for aiidalab and aiidalab-home (reset test configuration if necessary!)
+8. Update versions on aiidalab-docker-stack feature branch and merge into develop.
+
+*) In case that changes to aiidalab and aiidalab-home are not backwards compatible, use pre-releases for aiidalab and aiidalab-home, to update aiidalab-docker-stack:develop.
+
 ### Front-end (aiidalab-home)
 
 In your development environment (local or in the cloud), remove the symbolic link of aiidalab-home (`/home/aiida/apps/home`) and replace it with a link to a clone of your fork of the aiidalab-home app.
