@@ -26,10 +26,10 @@ Continuous integration tests for compatibility are executed upon each commit of 
 
 _Please see the documentation of each individual component for instructions on how exactly to implement and execute tests._
 
-The aiidalab package is tested via unit and integration tests for function and compatibility.
+The [aiidalab](https://github.com/aiidalab/aiidalab) package is tested via [unit and integration tests](https://github.com/aiidalab/aiidalab/tree/develop/tests) for function and compatibility.
 All tests are targeted at ensuring that new development does not inadvertently break existing behavior and that new features behave as expected.
 
-The aiidalab-home package is tested via front-end tests using the [aiidalab-test-app-action](https://github.com/aiidalab/aiidalab-test-app-action).
+The [aiidalab-home](https://github.com/aiidalab/aiidalab-home/) package is tested via front-end tests using the [aiidalab-test-app-action](https://github.com/aiidalab/aiidalab-test-app-action).
 Those tests are targeted at ensuring that the home app is functional on the latest development version of the aiidalab-docker-stack.
 This means that the introduction of incompatibilities must be addressed after updating the aiidalab-docker-stack development version.
 
