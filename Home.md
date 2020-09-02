@@ -42,24 +42,42 @@ For the following instructions, it is assumed that any development is directly p
 
 _Some of the instructions provided below are implemented as part of the experimental [aiidalab-dev](https://github.com/aiidalab/aiidalab-dev) package._
 
-### General development flow
+### Development flow for front-end changes (home app)
+
+1. Setup the development environment for front-end development (see below).
+2. Create branch for aiidalab-home and aiidalab-docker-stack
+3. Ensure that you are testing and testing the branch version on aiidalab-docker-stack.
+4. Develop necessary changes to aiidalab-home.
+5. Once satisfied, ensure that tests pass on both repositories.
+6. Create a release version for aiidalab-home.
+7. Update aiidalab-home version on aiidalab-docker-stack branch and merge into develop.
+
+### Development flow for back-end changes (aiidalab package)
+
+1. Setup the development environment for back-end development (see below).
+2. Create branch for aiidalab and aiidalab-docker-stack
+3. Ensure that you are testing the branch version on aiidalab-docker-stack.
+4. Develop necessary changes to the aiidalab package.
+5. Once satisfied, ensure that tests pass on both repositories.
+6. Create a release version for the aiidalab package.
+7. Update the aiidalab package version on the aiidalab-docker-stack branch and merge into develop.
+
+### Development flow for simultaneous back-end and front-end changes (aiidalab and home app)
 
 All changes should flow from back-end to front-end, that means necessary changes should be introduced on the back-end first, the front-end then follows.
-That means concretely, setup your development such that you develop the back-end and front-end simultaneously, but then push the back-end changes first.
 
-Here is an example on how to develop a new feature for the home app that requires changes to both the back-end (aiidalab) and the front-end (aiidalab-home):
-
-1. Create feature branch for aiidalab, aiidalab-home, and aiidalab-docker-stack.
-2. Ensure that you are testing against the feature-branch version on aiidalab-home.
-3. Ensure that you are installing and testing the feature-branch versions on aiidalab-docker-stack.
-4. Develop necessary changes to aiidalab and aiidalab-home.
-5. Once satisfied, ensure that tests pass on all three repositories.*
-6. Create releases for aiidalab and aiidalab-home (reset test configuration if necessary!)
-8. Update versions on aiidalab-docker-stack feature branch and merge into develop.
+1. Setup the development environment for front-end and back-end development (see below).
+2. Create  branch for aiidalab, aiidalab-home, and aiidalab-docker-stack.
+3. Ensure that you are testing against the branch version on aiidalab-home.
+4. Ensure that you are installing and testing the branch versions on aiidalab-docker-stack.
+5. Develop necessary changes to aiidalab and aiidalab-home.
+6. Once satisfied, ensure that tests pass on all three repositories.*
+7. Create releases for aiidalab and aiidalab-home (reset test configuration if necessary!)
+8. Update versions on aiidalab-docker-stack branch and merge into develop.
 
 *) In case that changes to aiidalab and aiidalab-home are not backwards compatible, use pre-releases for aiidalab and aiidalab-home, to update aiidalab-docker-stack:develop.
 
-### Front-end (aiidalab-home)
+### Setup for front-end development (home app)
 
 In your development environment (local or in the cloud), remove the symbolic link of aiidalab-home (`/home/aiida/apps/home`) and replace it with a link to a clone of your fork of the aiidalab-home app.
 Then commence development on a new branch:
@@ -74,7 +92,7 @@ Once satisfied with the change set, push it to your fork and create a (draft) pu
 This will ensure that the front-end tests are executed against the latest development version of aiidalab-docker-stack.
 Address all issues and then release a new version.
 
-### Back-end (aiidalab package)
+### Setup for back-end development (aiidalab package)
 
 First, replace the system home app with a local copy based on your fork as described in the instructions for development of the home app.
 The clone your fork of the aiidalab package into a location within user space of your choice (e.g. `$HOME/aiidalab`) and create a symbolic link within the home app to that location:
