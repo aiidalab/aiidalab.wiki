@@ -108,24 +108,52 @@ This will ensure that the unit and integration tests are executed.
 
 ## How to make a new release
 
-- [ ] Switch to `develop` branch
-- [ ] Make a new branch e.g. `release/1.0.0a2` $ git checkout -b release/1.0.0a2
-- [ ] Increment `__version__` in `__init__.py` AND `setup.json` (setup.py)
-- [ ] Commit the changes to with the commit message “Prepare release 1.0.0b3”
-- [ ] Push changes to GitHub
-- [ ] Create a PR from `release/1.0.0b3` branch to `master` branch. 
-- [ ] Once the tests are passed, merge the PR via merge commit (do not use rebase, it will recreate all the commits!)
-- [ ] Go to command line and pull master branch
-- [ ] Delete `release/1.0.0a2` branch locally: $ git branch -d release/1.0.0b1
-- [ ] Make a new annotated tag: $ git tag -a v1.0.0b3 commit message: Release v1.0.0b3
-- [ ] Push the new tag to GitHub: $ git push --tags
-- [ ] List all new changes (with links to PRs) while making a release on GitHub
-- [ ] Remove old dist folder $ rm -r dist
-- [ ] Create dist folder: $ python setup.py sdist
-- [ ] Upload things on test.pypi.org $ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
-- [ ] Check on test.pypi.org that everything is alright
-- [ ] Upload things on pypi.org: $ twine upload dist/*
-- [ ] Merge `master` back to `develop` $ git checkout develop && git merge master && git push
+1. Switch to `develop` branch.
+2. Make a new release branch e.g. `release/1.0.0a2`.
+```
+$ git checkout -b release/1.0.0a2
+```
+3. Increment `__version__` in `__init__.py` AND `setup.json` (setup.py).
+4. Commit the changes with the commit message: "Prepare release 1.0.0a2".
+5. Push the changes to GitHub.
+6. Create a PR from `release/1.0.0a2` branch to the `master` branch. 
+7. Once the tests are passed, merge the PR via merge commit (do not use rebase, it will recreate all the commits' sha!).
+8. Go to the command line and pull the `master` branch.
+9. Delete `release/1.0.0a2` branch locally.
+```
+ $ git branch -d release/1.0.0a2
+```
+10. Make a new annotated tag. Commit message: "Release 1.0.0a2"
+```
+ $ git tag -a 1.0.0a2
+```
+11. Push the new tag to GitHub: 
+```
+$ git push --tags
+```
+12. List all new changes (with links to PRs) while making a release on GitHub.
+13. Remove the old dist folder .
+```
+$ rm -r dist
+```
+14. Create a new `dist` folder.
+```
+ $ python setup.py sdist
+```
+15. Upload things on test.pypi.org 
+```
+$ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+```
+16. Check on test.pypi.org that everything is alright.
+17. Upload things on pypi.org:
+```
+ $ twine upload dist/*
+```
+18. Merge `master` back to `develop` and push the `develop` branch to GitHub.
+```
+ $ git checkout develop && git merge master && git push
+```
+
 
  * Get latest version of dependencies:
    ```
