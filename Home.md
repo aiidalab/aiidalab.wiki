@@ -108,6 +108,25 @@ This will ensure that the unit and integration tests are executed.
 
 ## How to make a new release
 
+- [ ] Switch to `develop` branch
+- [ ] Make a new branch e.g. `release/1.0.0a2` $ git checkout -b release/1.0.0a2
+- [ ] Increment `__version__` in `__init__.py` AND `setup.json` (setup.py)
+- [ ] Commit the changes to with the commit message “Prepare release 1.0.0b3”
+- [ ] Push changes to GitHub
+- [ ] Create a PR from `release/1.0.0b3` branch to `master` branch. 
+- [ ] Once the tests are passed, merge the PR via merge commit (do not use rebase, it will recreate all the commits!)
+- [ ] Go to command line and pull master branch
+- [ ] Delete `release/1.0.0a2` branch locally: $ git branch -d release/1.0.0b1
+- [ ] Make a new annotated tag: $ git tag -a v1.0.0b3 commit message: Release v1.0.0b3
+- [ ] Push the new tag to GitHub: $ git push --tags
+- [ ] List all new changes (with links to PRs) while making a release on GitHub
+- [ ] Remove old dist folder $ rm -r dist
+- [ ] Create dist folder: $ python setup.py sdist
+- [ ] Upload things on test.pypi.org $ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+- [ ] Check on test.pypi.org that everything is alright
+- [ ] Upload things on pypi.org: $ twine upload dist/*
+- [ ] Merge `master` back to `develop` $ git checkout develop && git merge master && git push
+
  * Get latest version of dependencies:
    ```
    pip install pur
