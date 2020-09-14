@@ -46,7 +46,7 @@ _Some of the instructions provided below are implemented as part of the experime
 
 1. Setup the development environment for front-end development (see below).
 2. Create branch for aiidalab-home and aiidalab-docker-stack
-3. Ensure that you are testing and testing the branch version on aiidalab-docker-stack.
+3. Ensure that you are testing the branch version on aiidalab-docker-stack.
 4. Develop necessary changes to aiidalab-home.
 5. Once satisfied, ensure that tests pass on both repositories.
 6. Create a release version for aiidalab-home.
