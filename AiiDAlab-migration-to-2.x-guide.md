@@ -37,3 +37,11 @@ For more details on the discussion about thread-local problem: check https://git
 We break the API backward compatibility by changing all the traitlets that use AiiDA node to the static UUID, only loading the node and consuming it in the local scope. 
 The PR involves all the widgets that explicitly use threading for the AiiDA node. There are possibilities that the other thread triggers the traitlets change and has AiiDA node in the extra threading, which also causes the exact same issue. One example is the `ComputationalResourceWidget`, which has AiiDA code node as traitlets but has no threading. The issue happened when it is called from QeApp by additional threading from the code setup widget.
 In the future, we will change all the traitlets to UUID.
+
+The widgets changed are:
+
+- `ComputationalResourcesWidget` because of QeApp code setup trigger refresh it in a thread.
+- `ComputerDropdownWidget`
+- `ProcessListWidget` because the thread call in the update function for process.
+- `ProcessMonitor` thread call in `join()`
+- `ProcessNodesTreeWidget`
