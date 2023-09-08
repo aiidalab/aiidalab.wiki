@@ -50,12 +50,12 @@ In your development environment (local or in the cloud), remove the symbolic lin
 ~/apps$ ln -s ~/aiidalab-home/ home
 ```
 
-Once satisfied with the change set, push it to your fork and create a (draft) pull request. This will ensure that the front-end tests are executed against the latest development version of aiidalab-docker-stack. Address all issues and then release a new version.
+Once satisfied with the change set, push it to your fork and create a (draft) pull request. This will ensure that the front-end tests are executed against the latest development version of `aiidalab-docker-stack`. Address all issues and then release a new version.
 
-Setup for back-end development (aiidalab package)
-First, replace the system home app with a local copy based on your fork as described in the instructions for development of the home app. Then clone your fork of the aiidalab package into a location within the user's space of your choice (e.g., $HOME/aiidalab) and create a symbolic link within the home app to that location:
+Setup for back-end development (`aiidalab` package)
+First, replace the system home app with a local copy based on your fork as described in the instructions for development of the home app. Then clone your fork of the `aiidalab` package into a location within the user's space of your choice (e.g., `$HOME/aiidalab`) and create a symbolic link within the home app to that location:
 
-```
+```console
 ~$ git clone git@github.com:<USERNAME>/aiidalab.git
 ~$ cd apps/home/
 ~/apps/home$ ln -s $HOME/aiidalab/aiidalab
@@ -65,8 +65,8 @@ In this way, you can test the function of the home app directly against your dev
 
 Once satisfied with the change set, push it to your fork and create a (draft) pull request. This will ensure that the unit and integration tests are executed.
 
-AiiDAlab Docker Stack
+## AiiDAlab Docker Stack
 [Related issue #158](https://github.com/aiidalab/aiidalab/issues/158)
 
-AiiDAlab App Registry
+## AiiDAlab App Registry
 [Related issue #159](https://github.com/aiidalab/aiidalab/issues/159)
