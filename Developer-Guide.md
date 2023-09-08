@@ -15,6 +15,7 @@ The [aiidalab package](https://github.com/aiidalab/aiidalab) is used to implemen
 
 An app is a collection of Jupyter notebooks (with optional dependencies which are either directly vendored or declared as dependencies in a `setup.py` or `requirements.txt` file.
 
+> **Note**
 > In the current implementation status, those dependencies must be pre-installed and are not installed with the app!
 
 The [aiidalab-home package](https://github.com/aiidalab/aiidalab-home/) implements the front-end for the AiiDAlab environment in the form of the so-called *home app*. That includes, for example, the start page, the terminal, the app store, and the app management interfaces. The aiidalab-home package depends on the aiidalab package. Unlike other apps, it is not intended for users to uninstall the home app or change the installed version. That is to ensure that the AiiDAlab environment remains functional for a specific docker image and to make it possible to release backward incompatible changes to the environment (e.g., a new version of the aiidalab package or other dependencies), without breaking existing user environments.
@@ -25,6 +26,7 @@ The AiiDAlab environment is released and deployed through the [aiidalab-docker-s
 
 ## Testing
 
+> **Note**
 > Please see the documentation of each individual component for instructions on how exactly to implement and execute tests.
 
 The [aiidalab](https://github.com/aiidalab/aiidalab) package is tested via [unit and integration tests](https://github.com/aiidalab/aiidalab/tree/develop/tests) for function and compatibility. All tests are targeted at ensuring that new development does not inadvertently break existing behavior and that new features behave as expected.
@@ -37,6 +39,7 @@ The aiidalab-docker-stack is tested via front-end tests that are implemented as 
 
 For the following instructions, it is assumed that any development is directly performed within the AiiDAlab Terminal environment.
 
+> **Note**
 > The steps to set up (and tear down) an AiiDAlab development workflow are automated within the [aiidalab-dev](https://github.com/aiidalab/aiidalab-dev) package.
 
 ### Setup for front-end development (home app)
