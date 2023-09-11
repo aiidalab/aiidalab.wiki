@@ -16,7 +16,7 @@ The [aiidalab package](https://github.com/aiidalab/aiidalab) is used to implemen
 An app is a collection of Jupyter notebooks (with optional dependencies which are either directly vendored or declared as dependencies in a `setup.py` or `requirements.txt` file.
 
 > **Note**
-> In the current implementation status, those dependencies must be pre-installed and are not installed with the app!
+> In the current implementation, only Python dependencies that can be installed by `pip` are automatically installed with the app. Any other dependencies must be pre-installed as part of the Docker image.
 
 The [aiidalab-home package](https://github.com/aiidalab/aiidalab-home/) implements the front-end for the AiiDAlab environment in the form of the so-called *home app*. That includes, for example, the start page, the terminal, the app store, and the app management interfaces. The aiidalab-home package depends on the aiidalab package. Unlike other apps, it is not intended for users to uninstall the home app or change the installed version. That is to ensure that the AiiDAlab environment remains functional for a specific docker image and to make it possible to release backward incompatible changes to the environment (e.g., a new version of the aiidalab package or other dependencies), without breaking existing user environments.
 
