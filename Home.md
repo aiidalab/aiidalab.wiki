@@ -2,6 +2,8 @@
 
 This guide is intended for developers of the AiiDAlab platform itself and covers topics such as the overall architecture, release workflow, etc.
 
+For App developers and for those developing widgets, tips and rules are collected at [widget develpoment guide]().
+
 ## Key AiiDAlab components
 
 The key components of AiiDAlab are:
