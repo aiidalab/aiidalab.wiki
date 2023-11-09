@@ -3,7 +3,7 @@
 This wiki page is for collecting tips and rules in order to develop robust and generic widgets.
 The page is organized by the cases and examples.
 
-## Good to follow rule
+## Good to follow rules
 
 ### Use `dlink` v.s. `observe`
 
