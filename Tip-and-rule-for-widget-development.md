@@ -7,6 +7,8 @@ The page is organized by the cases and examples.
 
 ### Use `dlink` v.s. `observe`
 
+(upcoming)
+
 ### Define a trait or use property?
 
 When implementing a widget, it is *NOT* encouraged to define the attribute in the `__init__` method and use for outside the class with access to the attribute with dot access.
@@ -71,3 +73,5 @@ Pros:
 ## Tips
 
 ### Trigger callback for mutable type trait
+
+(upcoming)
