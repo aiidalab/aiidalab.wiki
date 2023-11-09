@@ -56,19 +56,62 @@ print(f"The value a of widget is: {w.a}")
 Then it comes with the question of when we use the property for attribute and when to use the trait as an interface.
 The rule is *only use trait when needed*. The trait can serve as the interface that triggers the callback of the widget it is the functionality that cannot be easily fulfilled by defining the property. 
 
-### Set default values for sub-widget after widget initialization
+### (TBD) Set default values for sub-widget after widget initialization
 
 The rule is implemented for the widget that is constructed from sub-widgets and when the sub-widgets value can be changed by the operations (e.g. callbacks).
 
-Example:
+:no_entry_sign: DO NOT:
 
 ```python
+class MyWidget(ipw.VBox):
+    
+    a = traitlets.Float()
+    def __init__(self):
+        self.sub_widget1 = ipw.IntSlider(value=78, description='Slider 1')
+        self.sub_widget2 = ipw.Text(value='Hello World!', description='Text 1') 
+        self.a = 0
 
+        reset_button = ipw.Button(description='Reset')
+        reset_button.on_click(self.reset)
+
+        super().__init__(children=[self.sub_widget1, self.sub_widget2, reset_button])
+
+    def reset(self):
+        self.sub_widget1.value = 78
+        self.sub_widget2.value = 'Hello World!'
+        self.a = 0
 ```
 
-Pros:
-- The logic of how the sub-widget interacted with traits is all implemented in a callback.
-- The initial value for the widget is only set in one place and is ensured to show after the widget is displayed.
+Potential issues:
+- The default value is set in two places in both the sub-widgets (or the trait) are created and in the `reset` callback function. 
+- The trait value is changed in two places and may trigger callbacks that rely on the change and cause unexpected race conditions.
+
+:heavy_check_mark: DO
+
+```python
+class MyWidget(ipw.VBox):
+    
+    a = traitlets.Float()
+    def __init__(self):
+        self.sub_widget1 = ipw.IntSlider(description='Slider 1')
+        self.sub_widget2 = ipw.Text(description='Text 1') 
+
+        reset_button = ipw.Button(description='Reset')
+        reset_button.on_click(self.reset)
+
+        super().__init__(children=[self.sub_widget1, self.sub_widget2, reset_button])
+     
+        # call reset to set the value for the sub-widgets
+        self.reset()
+
+    def reset(self):
+        self.sub_widget1.value = 78
+        self.sub_widget2.value = 'Hello World!'
+        self.a = 0
+```
+
+Advantages:
+- The default value is changed in one place in the `reset` callback function.
 
 ## Tips
 
