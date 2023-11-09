@@ -12,7 +12,7 @@ The page is organized by the cases and examples.
 When implementing a widget, it is *NOT* encouraged to define the attribute in the `__init__` method and use for outside the class with access to the attribute with dot access.
 Every attribute that can be accessed by another object, should be exposed as a trait or a property.
 
-DO NOT:
+:no_entry_sign: DO NOT:
 
 ```python
 class MyWidget(ipw.VBox):
@@ -23,7 +23,7 @@ w = MyWidget()
 print(f"The value a of widget is: {w.a}")
 ```
 
-DO (using the property to expose the interface):
+:heavy_check_mark: DO (using the property to expose the interface):
 
 ```python
 class MyWidget(ipw.VBox):
@@ -38,7 +38,7 @@ w = MyWidget()
 print(f"The value a of widget is: {w.a}")
 ```
 
-DO (using trait to expose the interface):
+:heavy_check_mark: DO (using trait to expose the interface):
 
 ```python
 class MyWidget(ipw.VBox):
