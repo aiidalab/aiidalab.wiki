@@ -2,7 +2,7 @@
 
 This guide is intended for developers of the AiiDAlab platform itself and covers topics such as the overall architecture, release workflow, etc.
 
-For App developers and for those developing widgets, tips and rules are collected at [widget develpoment guide]().
+For App developers and for those developing widgets, tips and rules are collected at [widget develpoment guide](Tip-and-rule-for-widget-development).
 
 ## Key AiiDAlab components
 
