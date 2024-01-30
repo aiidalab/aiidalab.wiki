@@ -56,7 +56,7 @@ print(f"The value a of widget is: {w.a}")
 Then it comes with the question of when we use the property for attribute and when to use the trait as an interface.
 The rule is *only use trait when needed*. The trait can serve as the interface that triggers the callback of the widget it is the functionality that cannot be easily fulfilled by defining the property. 
 
-### (TBD) Set default values for sub-widget after widget initialization
+### Set default values for sub-widget after widget initialization
 
 The rule is implemented for the widget that is constructed from sub-widgets and when the sub-widgets value can be changed by the operations (e.g. callbacks).
 
