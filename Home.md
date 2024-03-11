@@ -33,8 +33,6 @@ The AiiDAlab environment is released and deployed through the [aiidalab-docker-s
 
 The [aiidalab](https://github.com/aiidalab/aiidalab) package is tested via [unit and integration tests](https://github.com/aiidalab/aiidalab/tree/develop/tests) for function and compatibility. All tests are targeted at ensuring that new development does not inadvertently break existing behavior and that new features behave as expected.
 
-The [aiidalab-home](https://github.com/aiidalab/aiidalab-home/) package is tested via front-end tests using the [aiidalab-test-app-action](https://github.com/aiidalab/aiidalab-test-app-action). Those tests are targeted at ensuring that the home app is functional on the latest development version of the aiidalab-docker-stack. This means that the introduction of incompatibilities must be addressed after updating the aiidalab-docker-stack development version.
-
 The aiidalab-docker-stack is tested via front-end tests that are implemented as part of a select set of tested applications, including the aiidalab-home app. This is to ensure that these apps work as intended when installed.
 
 ## AiiDAlab and AiiDAlab Home app development
