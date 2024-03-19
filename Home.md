@@ -35,6 +35,25 @@ The [aiidalab](https://github.com/aiidalab/aiidalab) package is tested via [unit
 
 The aiidalab-docker-stack is tested via front-end tests that are implemented as part of a select set of tested applications, including the aiidalab-home app. This is to ensure that these apps work as intended when installed.
 
+## Releasing a new version
+We use `bumpver` tool to automate most of the release process. You can install it globally with pipx, `pipx install bumpver`. Here's the full release workflow, assuming you're trying bump minor version from 1.0 to 1.1:
+
+1. Clone a fresh version of the repo and create a new branch `release/1.1`
+```
+git switch -c release/1.1
+```
+2. Run the bumpver tool in a dry-run mode, to verify the proposed changes. Run `bumpver -h` to get full documentation.
+```console
+bumpver update --minor --dry
+```
+
+3. Run without the `--dry`. This should create a new commit, tag it, and push it to github.
+4. Open a pull request, merging `release/1.1` branch to `main|master` branch. After normal review process, merge it.
+5. Make a release through a Github UI
+
+TODO: Add screenshots here
+
+
 ## AiiDAlab and AiiDAlab Home app development
 
 For the following instructions, it is assumed that any development is directly performed within the AiiDAlab Terminal environment.
