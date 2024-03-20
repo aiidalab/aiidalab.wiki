@@ -1,6 +1,6 @@
 # AiiDAlab widget development guide
 
-This wiki page is for collecting tips and rules in order to develop robust and generic widgets.
+This wiki page is for collecting tips and rules in order to develop robust and generic UI widgets implemented in using `ipywidgets` library.
 The page is organized by the cases and examples.
 
 ## Good to follow rules
