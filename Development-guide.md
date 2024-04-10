@@ -18,12 +18,13 @@ The aiidalab-docker-stack is tested via front-end tests that are implemented as 
 
 This is a general guide for release management of various AiiDAlab packages / repositories.
 There might be minor variations, which should be always pointed out in the README of the given repo.
-Typically, only people in the `@deployment` group can make a new release.
+Typically, only people in the [deployment team](https://github.com/orgs/aiidalab/teams/deployment) in AiiDAlab GitHub organization can make a new release.
 
 ### Pre-requisites
 
-We use the `bumpver` package to automate part of the release process to make it less prone to human errors.
-We recommend to install it globally in your environment with pipx
+We use [bumpver](https://github.com/mbarkhau/bumpver) to automate part of the release process to make it less prone to human errors.
+We recommend to install it globally in your environment with [pipx](https://pipx.pypa.io/stable/)
+
 ```
 pip install pipx
 pipx install bumpver
@@ -32,6 +33,8 @@ Now `bumpver` should be in your PATH (you might need to restart your terminal if
 ```
 bumpver -h
 ```
+
+The bumpver configuration lives in `pyproject.toml` or in `bumpver.toml` for non-Python repos.
 
 ### Release workflow
 
