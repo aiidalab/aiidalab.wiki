@@ -55,6 +55,11 @@ git switch -c release/1.1
 bumpver update --minor --dry
 ```
 
+For the next alpha version, one can use:
+```console
+bumpver update --set-version v24.04.0a3 --dry
+```
+
 3. Run without `--dry`. This should create a new commit, tag it, and push the newly created branch to GitHub.
 
 4. Open a pull request, merging `release/1.1` branch to `main|master` branch. The PR should then go through normal review process.
