@@ -1,5 +1,3 @@
-# Tips and rules for widget development
-
 AiiDAlab uses [Jupyter widgets (`ipywidgets`)](https://ipywidgets.readthedocs.io/en/latest/) to build interactive graphical user interfaces (GUIs). Widgets provide a convenient way to combine Python logic with browser-based controls and visualizations. AiiDAlab also provides reusable widgets integrated with AiiDA for common scientific workflows.
 
 This guide introduces the available widgets, explains how to build your own, and describes practices for managing background work, database access, and widget lifecycles safely.
